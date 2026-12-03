@@ -69,3 +69,9 @@ values (
   '{"headline":"Find a Site. Share a Site. Earn.","subheadline":"Connect with promising hotspot locations and internet entrepreneurs across Kenya.","notice":"A clear path whether you are finding a site or sharing one."}'::jsonb
 )
 on conflict (id) do nothing;
+
+
+-- Explicit API privileges complement RLS; RLS still decides which rows users may access.
+grant select on public.platform_settings to anon, authenticated;
+grant insert, update on public.platform_settings to authenticated;
+grant select, insert, update on public.user_preferences to authenticated;
